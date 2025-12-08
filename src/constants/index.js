@@ -12,6 +12,11 @@ import {
   FileMinus,
   User,
   BarChart3,
+  TrendingDown,
+  ArrowUpRightFromCircle,
+  File,
+  TicketIcon,
+  MessageCircleMore,
 } from "lucide-react";
 
 export const APP_CONFIG = {
@@ -83,7 +88,7 @@ export const STAT_CARDS = [
     change: 12.5,
     color: "bg-green-500",
     description: "Monthly recurring revenue",
-    trend: "up",
+    trend: { state: "up", icon: TrendingUp },
   },
   {
     id: "users",
@@ -93,7 +98,7 @@ export const STAT_CARDS = [
     change: 8.2,
     color: "bg-blue-500",
     description: "Daily active users",
-    trend: "up",
+    trend: { state: "up", icon: TrendingUp },
   },
   {
     id: "orders",
@@ -103,17 +108,17 @@ export const STAT_CARDS = [
     change: -3.1,
     color: "bg-purple-500",
     description: "Orders this month",
-    trend: "down",
+    trend: { state: "down", icon: TrendingDown },
   },
   {
     id: "growth",
-    icon: TrendingUp,
+    icon: ArrowUpRightFromCircle,
     title: "Growth Rate",
     value: "23.5%",
     change: 5.7,
     color: "bg-pink-500",
     description: "Year over year growth",
-    trend: "up",
+    trend: { state: "up", icon: TrendingUp },
   },
 ];
 
@@ -153,52 +158,87 @@ export const PAGE_HEADERS = {
 };
 
 // ============= FAKE DATA =============
-export const revenueData = [
-  { month: "Jan", revenue: 45000, expenses: 32000, profit: 13000, orders: 890 },
-  {
-    month: "Feb",
-    revenue: 52000,
-    expenses: 35000,
-    profit: 17000,
-    orders: 1020,
+export const revenueData = {
+  title: "Revenue Progress",
+  description: "January - August 2025",
+  chartConfig: {
+    revenue: {
+      label: "Revenue",
+      color: "var(--chart-1)",
+    },
+
+    expenses: {
+      label: "Expenses",
+      color: "var(--chart-2)",
+    },
+    profit: {
+      label: "Profit",
+      color: "var(--chart-3)",
+    },
+    orders: {
+      label: "Orders",
+      color: "var(--chart-4)",
+    },
   },
-  { month: "Mar", revenue: 48000, expenses: 33000, profit: 15000, orders: 950 },
-  {
-    month: "Apr",
-    revenue: 61000,
-    expenses: 38000,
-    profit: 23000,
-    orders: 1240,
-  },
-  {
-    month: "May",
-    revenue: 70000,
-    expenses: 42000,
-    profit: 28000,
-    orders: 1450,
-  },
-  {
-    month: "Jun",
-    revenue: 68000,
-    expenses: 40000,
-    profit: 28000,
-    orders: 1380,
-  },
-  {
-    month: "Jul",
-    revenue: 75000,
-    expenses: 43000,
-    profit: 32000,
-    orders: 1520,
-  },
-  {
-    month: "Aug",
-    revenue: 82000,
-    expenses: 45000,
-    profit: 37000,
-    orders: 1680,
-  },
-];
+  chartData: [
+    {
+      month: "Jan",
+      revenue: 45000,
+      expenses: 32000,
+      profit: 13000,
+      orders: 890,
+    },
+    {
+      month: "Feb",
+      revenue: 52000,
+      expenses: 35000,
+      profit: 17000,
+      orders: 1020,
+    },
+    {
+      month: "Mar",
+      revenue: 48000,
+      expenses: 33000,
+      profit: 15000,
+      orders: 950,
+    },
+    {
+      month: "Apr",
+      revenue: 61000,
+      expenses: 38000,
+      profit: 23000,
+      orders: 1240,
+    },
+    {
+      month: "May",
+      revenue: 70000,
+      expenses: 42000,
+      profit: 28000,
+      orders: 1450,
+    },
+    {
+      month: "Jun",
+      revenue: 68000,
+      expenses: 40000,
+      profit: 28000,
+      orders: 1380,
+    },
+    {
+      month: "Jul",
+      revenue: 75000,
+      expenses: 43000,
+      profit: 32000,
+      orders: 1520,
+    },
+    {
+      month: "Aug",
+      revenue: 82000,
+      expenses: 45000,
+      profit: 37000,
+      orders: 1680,
+    },
+  ],
+};
 
 export const trafficData = [
   {
@@ -252,12 +292,46 @@ export const trafficData = [
   },
 ];
 
-export const productPerformance = [
-  { name: "Premium Plan", value: 4200, growth: 12.5, revenue: 84000 },
-  { name: "Basic Plan", value: 3100, growth: 8.2, revenue: 46500 },
-  { name: "Enterprise", value: 2800, growth: 15.7, revenue: 112000 },
-  { name: "Starter", value: 1900, growth: 5.4, revenue: 19000 },
-];
+export const productPerformance = {
+  label: "Product Performance",
+  description: "Distribution by plan type",
+  data: {
+    dataLabels: {
+      name: "name",
+      value: "value",
+    },
+    data: [
+      {
+        name: "Premium Plan",
+        value: 4200,
+        growth: 12.5,
+        revenue: 84000,
+        fill: "var(--chart-1)",
+      },
+      {
+        name: "Basic Plan",
+        value: 3100,
+        growth: 8.2,
+        revenue: 46500,
+        fill: "var(--chart-2)",
+      },
+      {
+        name: "Enterprise",
+        value: 2800,
+        growth: 15.7,
+        revenue: 112000,
+        fill: "var(--chart-3)",
+      },
+      {
+        name: "Starter",
+        value: 1900,
+        growth: 5.4,
+        revenue: 19000,
+        fill: "var(--chart-4)",
+      },
+    ],
+  },
+};
 
 export const customerSegments = [
   {
@@ -468,53 +542,101 @@ export const inventoryData = [
   },
 ];
 
-export const recentActivity = [
-  {
-    id: 1,
-    type: "order",
-    message: "New order #4521 placed",
-    user: "Sarah Mitchell",
-    time: "5 min ago",
-    icon: LucideShoppingBag,
-    color: "text-green-600",
-  },
-  {
-    id: 2,
-    type: "user",
-    message: "New user registered",
-    user: "John Anderson",
-    time: "12 min ago",
-    icon: UserSearch,
-    color: "text-blue-600",
-  },
-  {
-    id: 3,
-    type: "alert",
-    message: "Low stock alert: Premium Widget",
-    user: "System",
-    time: "1 hour ago",
-    icon: AlertCircle,
-    color: "text-orange-600",
-  },
-  {
-    id: 4,
-    type: "order",
-    message: "Order #4518 shipped",
-    user: "Emily Chen",
-    time: "2 hours ago",
-    icon: CheckCircleIcon,
-    color: "text-green-600",
-  },
-  {
-    id: 5,
-    type: "payment",
-    message: "Payment received $3,450",
-    user: "Lisa Wang",
-    time: "3 hours ago",
-    icon: DollarSign,
-    color: "text-purple-600",
-  },
-];
+export const recentActivity = {
+  title: "Recent Activity",
+  activites: [
+    {
+      id: 1,
+      type: "order",
+      message: "New order #4521 placed",
+      user: "Sarah Mitchell",
+      time: "5 min ago",
+      icon: LucideShoppingBag,
+      color: "text-green-600",
+    },
+    {
+      id: 2,
+      type: "user",
+      message: "New user registered",
+      user: "John Anderson",
+      time: "12 min ago",
+      icon: UserSearch,
+      color: "text-blue-600",
+    },
+    {
+      id: 3,
+      type: "alert",
+      message: "Low stock alert: Premium Widget",
+      user: "System",
+      time: "1 hour ago",
+      icon: AlertCircle,
+      color: "text-orange-600",
+    },
+    {
+      id: 4,
+      type: "order",
+      message: "Order #4518 shipped",
+      user: "Emily Chen",
+      time: "2 hours ago",
+      icon: CheckCircleIcon,
+      color: "text-green-600",
+    },
+    {
+      id: 5,
+      type: "payment",
+      message: "Payment received $3,450",
+      user: "Lisa Wang",
+      time: "3 hours ago",
+      icon: DollarSign,
+      color: "text-purple-600",
+    },
+    {
+      id: 6,
+      type: "comment",
+      message: "New comment on Blog Post X",
+      user: "Michael Scott",
+      time: "4 hours ago",
+      icon: MessageCircleMore,
+      color: "text-indigo-600",
+    },
+    {
+      id: 7,
+      type: "ticket",
+      message: "Support ticket #102 opened",
+      user: "David Lee",
+      time: "5 hours ago",
+      icon: TicketIcon,
+      color: "text-red-600",
+    },
+    {
+      id: 8,
+      type: "order",
+      message: "Order #4522 cancelled",
+      user: "Jessica Brown",
+      time: "6 hours ago",
+      icon: CheckCircleIcon,
+      color: "text-red-600",
+    },
+    {
+      id: 9,
+      type: "file",
+      message: "New document uploaded: Q4 Report",
+      user: "System",
+      time: "1 day ago",
+      icon: File,
+      color: "text-gray-600",
+    },
+    {
+      id: 10,
+      type: "user",
+      message: "User 'Maximus' updated profile",
+      user: "Maximus Decimus",
+      time: "1 day ago",
+      icon: UserSearch,
+      color: "text-blue-600",
+    },
+  ],
+};
 
 export const businessGoals = [
   {

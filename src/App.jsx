@@ -3,6 +3,7 @@ import AppSidebar from "./components/AppSidebar";
 import Navbar from "./components/Navbar";
 import { ThemeProvider } from "./components/theme.provider";
 import { Separator } from "./components/ui/separator";
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
@@ -12,7 +13,7 @@ function App() {
         <main className="w-full">
           <Navbar />
           <Separator />
-          <div className="p-15 max-w-360 mx-auto grid ">Hello there</div>
+          <Dashboard />
         </main>
       </SidebarProvider>
     </ThemeProvider>

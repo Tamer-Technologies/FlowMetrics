@@ -3,6 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+  --color-greenish-md: oklch(79.226% 0.17267 149.087);
+}
+
 :root {
   --background: oklch(0.9777 0.0041 301.4256);
   --foreground: oklch(0.3651 0.0325 287.0807);
@@ -180,5 +184,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1 {
+    @apply text-4xl font-semibold mb-3;
+  }
+  img {
+    @apply h-full w-full object-contain;
   }
 }
