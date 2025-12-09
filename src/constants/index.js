@@ -161,26 +161,7 @@ export const PAGE_HEADERS = {
 export const revenueData = {
   title: "Revenue Progress",
   description: "January - August 2025",
-  chartConfig: {
-    revenue: {
-      label: "Revenue",
-      color: "var(--chart-1)",
-    },
-
-    expenses: {
-      label: "Expenses",
-      color: "var(--chart-2)",
-    },
-    profit: {
-      label: "Profit",
-      color: "var(--chart-3)",
-    },
-    orders: {
-      label: "Orders",
-      color: "var(--chart-4)",
-    },
-  },
-  chartData: [
+  data: [
     {
       month: "Jan",
       revenue: 45000,
@@ -293,44 +274,38 @@ export const trafficData = [
 ];
 
 export const productPerformance = {
-  label: "Product Performance",
+  title: "Product Performance",
   description: "Distribution by plan type",
-  data: {
-    dataLabels: {
-      name: "name",
-      value: "value",
+  data: [
+    {
+      name: "Premium Plan",
+      value: 4200,
+      growth: 12.5,
+      revenue: 84000,
+      fill: "var(--chart-1)",
     },
-    data: [
-      {
-        name: "Premium Plan",
-        value: 4200,
-        growth: 12.5,
-        revenue: 84000,
-        fill: "var(--chart-1)",
-      },
-      {
-        name: "Basic Plan",
-        value: 3100,
-        growth: 8.2,
-        revenue: 46500,
-        fill: "var(--chart-2)",
-      },
-      {
-        name: "Enterprise",
-        value: 2800,
-        growth: 15.7,
-        revenue: 112000,
-        fill: "var(--chart-3)",
-      },
-      {
-        name: "Starter",
-        value: 1900,
-        growth: 5.4,
-        revenue: 19000,
-        fill: "var(--chart-4)",
-      },
-    ],
-  },
+    {
+      name: "Basic Plan",
+      value: 3100,
+      growth: 8.2,
+      revenue: 46500,
+      fill: "var(--chart-2)",
+    },
+    {
+      name: "Enterprise",
+      value: 2800,
+      growth: 15.7,
+      revenue: 112000,
+      fill: "var(--chart-3)",
+    },
+    {
+      name: "Starter",
+      value: 1900,
+      growth: 5.4,
+      revenue: 19000,
+      fill: "var(--chart-4)",
+    },
+  ],
 };
 
 export const customerSegments = [

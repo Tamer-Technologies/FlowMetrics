@@ -6,35 +6,61 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { getChartConfigHoriz } from "@/utils/restructureData";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./ui/card";
 
-const AppBarChart = ({ chartConfig, chartData }) => {
+const AppBarChart = ({ data, dataKey, className }) => {
+  if (!data) return <p>No Bar Chart Data Provided</p>;
+
+  const chartData = data.data;
+
+  const chartConfig = getChartConfigHoriz(chartData, dataKey);
+
   return (
-    <ChartContainer config={chartConfig}>
-      <BarChart accessibilityLayer data={chartData}>
-        <CartesianGrid vertical={false} />
-        <XAxis
-          dataKey="month"
-          tickLine={false}
-          tickMargin={10}
-          axisLine={false}
-          tickFormatter={(value) => value.slice(0, 3)}
-        />
-        <YAxis axisLine={false} tickLine={false} tickMargin={10} />
-        <ChartTooltip
-          cursor={false}
-          content={<ChartTooltipContent indicator="dashed" />}
-        />
-        {Object.keys(chartConfig).map((key) => (
-          <Bar
-            dataKey={key}
-            key={key}
-            fill={chartConfig[key].color}
-            radius={4}
-          />
-        ))}
-        <ChartLegend content={<ChartLegendContent />} />
-      </BarChart>
-    </ChartContainer>
+    <Card className={className}>
+      <CardHeader className="flex items-center justify-between">
+        <CardTitle>{data.title}</CardTitle>
+        <CardDescription>{data.description}</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ChartContainer config={chartConfig}>
+          <BarChart accessibilityLayer data={chartData}>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey={dataKey}
+              tickLine={false}
+              tickMargin={10}
+              axisLine={false}
+              tickFormatter={(value) => value.slice(0, 3)}
+            />
+            <YAxis axisLine={false} tickLine={false} tickMargin={10} />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dashed" />}
+            />
+            {Object.keys(chartConfig).map((key) => {
+              return (
+                <Bar
+                  key={key}
+                  dataKey={key}
+                  fill={chartConfig[key].color}
+                  radius={4}
+                />
+              );
+            })}
+            <ChartLegend
+              content={<ChartLegendContent className="flex flex-wrap" />}
+            />
+          </BarChart>
+        </ChartContainer>
+      </CardContent>
+    </Card>
   );
 };
 
