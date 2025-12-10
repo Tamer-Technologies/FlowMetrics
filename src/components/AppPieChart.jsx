@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import { cn } from "@/lib/utils";
 
 export default function AppPieChart({ data, dataKey, nameKey, className }) {
   if (!data) return <p>No Data Provided</p>;
@@ -23,15 +24,15 @@ export default function AppPieChart({ data, dataKey, nameKey, className }) {
   const chartConfig = getChartConfigVertic(chartData, nameKey);
 
   return (
-    <Card className={className}>
+    <Card className={cn("max-h-120 min-h-90 flex", className)}>
       <CardHeader>
         <CardTitle>{data.title}</CardTitle>
         <CardDescription>{data.description}</CardDescription>
       </CardHeader>
-      <CardContent className="flex-1">
+      <CardContent className="flex-1 min-h-0">
         <ChartContainer
           config={chartConfig}
-          className="flex items-center justify-center w-full h-full max-h-[250px]"
+          className="flex items-center justify-center w-full h-full"
         >
           <PieChart>
             <ChartTooltip content={<ChartTooltipContent hideLabel />} />

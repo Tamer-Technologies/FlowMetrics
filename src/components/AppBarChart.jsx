@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "./ui/card";
+import { cn } from "@/lib/utils";
 
 const AppBarChart = ({ data, dataKey, className }) => {
   if (!data) return <p>No Bar Chart Data Provided</p>;
@@ -23,13 +24,13 @@ const AppBarChart = ({ data, dataKey, className }) => {
   const chartConfig = getChartConfigHoriz(chartData, dataKey);
 
   return (
-    <Card className={className}>
+    <Card className={cn("max-h-120 min-h-90 flex", className)}>
       <CardHeader className="flex items-center justify-between">
         <CardTitle>{data.title}</CardTitle>
         <CardDescription>{data.description}</CardDescription>
       </CardHeader>
-      <CardContent>
-        <ChartContainer config={chartConfig}>
+      <CardContent className={"flex-1 min-h-0"}>
+        <ChartContainer config={chartConfig} className="w-full h-full">
           <BarChart accessibilityLayer data={chartData}>
             <CartesianGrid vertical={false} />
             <XAxis
