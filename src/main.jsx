@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
+import Customers from "./pages/Customers";
 
 const router = createBrowserRouter([
   {
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
       },
       { path: "dashboard", element: <Dashboard /> },
       { path: "analytics", element: <Analytics /> },
+      { path: "customers", element: <Customers /> },
     ],
   },
 ]);

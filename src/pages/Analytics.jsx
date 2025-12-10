@@ -59,7 +59,7 @@ const CustomerSegmentCard = ({ data, className }) => (
     </CardHeader>
     <CardContent className={"gap-0"}>
       {data.data.map((item) => (
-        <Card className={"border-none shadow-none gap-2 py-3"}>
+        <Card className={"border-none shadow-none gap-2 py-3"} key={item.title}>
           <CardHeader>
             <CardTitle>{item.title}</CardTitle>
             <CardAction className={"text-muted-foreground"}>
