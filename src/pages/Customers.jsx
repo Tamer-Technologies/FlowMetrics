@@ -1,5 +1,6 @@
 import Section from "@/components/Section";
 import { DataTable } from "@/components/ui/data-table";
+import { StarRating } from "@/components/ui/star-rating";
 import { customerPage } from "@/constants/customersData";
 import { Mail, MapPin, Phone } from "lucide-react";
 
@@ -79,6 +80,18 @@ const columns = [
   {
     accessorKey: "rating",
     header: "Rating",
+    cell: ({ row }) => {
+      return (
+        <div>
+          <StarRating
+            rating={row.getValue("rating")}
+            size={16}
+            color={"text-primary"}
+            showValue="true"
+          />
+        </div>
+      );
+    },
   },
   {
     accessorKey: "status.label",
