@@ -15,8 +15,8 @@ import {
 // 1. GLOBAL NAVIGATION
 // =================================================================================
 export const navLinks = [
-  { id: "nav-1", name: "Dashboard", href: "/", icon: LayoutDashboard },
-  { id: "nav-2", name: "Analytics", href: "#analytics", icon: BarChart3 },
+  { id: "nav-1", name: "Dashboard", href: "dashboard", icon: LayoutDashboard },
+  { id: "nav-2", name: "Analytics", href: "analytics", icon: BarChart3 },
   { id: "nav-3", name: "Customers", href: "#customers", icon: Users },
   { id: "nav-4", name: "Settings", href: "#settings", icon: Settings },
 ];

@@ -22,8 +22,8 @@ const AppSidebar = () => {
         <Logo className="w-[60%] mx-auto text-primary" />
       </SidebarHeader>
       <Separator />
-      <SidebarContent className="p-5">
-        <SidebarGroup>
+      <SidebarContent>
+        <SidebarGroup className={"p-5"}>
           <SidebarGroupLabel className="mb-2">Application</SidebarGroupLabel>
           <SidebarGroupContent className="flex items-center gap-3">
             <Separator orientation="vertical" />
@@ -42,7 +42,9 @@ const AppSidebar = () => {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        <Separator />
       </SidebarContent>
+      <Separator />
       <SidebarFooter>Hello3</SidebarFooter>
     </Sidebar>
   );

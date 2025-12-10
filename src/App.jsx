@@ -3,7 +3,7 @@ import { Separator } from "./components/ui/separator";
 import { ThemeProvider } from "./components/theme.provider";
 import AppSidebar from "./components/AppSidebar";
 import Navbar from "./components/Navbar";
-import Dashboard from "./pages/Dashboard";
+import { Outlet } from "react-router-dom";
 
 function App() {
   return (
@@ -13,7 +13,7 @@ function App() {
         <main className="w-full">
           <Navbar />
           <Separator />
-          <Dashboard />
+          <Outlet />
         </main>
       </SidebarProvider>
     </ThemeProvider>

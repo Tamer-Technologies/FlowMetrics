@@ -145,14 +145,10 @@ const CustomerSegmentItem = ({ item }) => {
 
 const Dashboard = () => {
   return (
-    <Section className="grid gap-10 grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
-      <div className="col-span-full">
-        <h1>{PAGE_HEADERS.dashboard.title}</h1>
-        <p className="text-muted-foreground">
-          {PAGE_HEADERS.dashboard.subtitle}
-        </p>
-      </div>
-
+    <Section
+      title={PAGE_HEADERS.dashboard.title}
+      subtitle={PAGE_HEADERS.dashboard.subtitle}
+    >
       {STAT_CARDS.map((item) => (
         <StatCard key={item.id} item={item} />
       ))}
