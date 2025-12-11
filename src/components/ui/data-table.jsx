@@ -3,6 +3,7 @@ import {
   getCoreRowModel,
   useReactTable,
   getPaginationRowModel,
+  getFilteredRowModel,
 } from "@tanstack/react-table";
 
 import {
@@ -15,17 +16,36 @@ import {
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
+import { Input } from "./input";
+import { useState } from "react";
 
-export function DataTable({ columns, data, className }) {
+export function DataTable({ columns, data, className, filterBy }) {
+  const [columnFilters, setColumnFilters] = useState([]);
+
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    onColumnFiltersChange: setColumnFilters,
+    getFilteredRowModel: getFilteredRowModel(),
+    state: {
+      columnFilters,
+    },
   });
 
   return (
     <div className={className}>
+      <div className="flex items-center py-4">
+        <Input
+          placeholder="Filter by name..."
+          value={table.getColumn(filterBy)?.getFilterValue() ?? ""}
+          onChange={(event) =>
+            table.getColumn(filterBy)?.setFilterValue(event.target.value)
+          }
+          className="max-w-sm"
+        />
+      </div>
       <div className={cn("overflow-hidden rounded-md border")}>
         <Table>
           <TableHeader>

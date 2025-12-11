@@ -18,6 +18,17 @@ const columns = [
   {
     accessorKey: "customer",
     header: "Customer",
+    filterFn: (row, columnId, filterValue) => {
+      const customerData = row.original[columnId];
+
+      const customerName = customerData?.name;
+
+      if (customerName) {
+        return customerName.toLowerCase().includes(filterValue.toLowerCase());
+      }
+
+      return false;
+    },
     cell: ({ row }) => {
       const rowValue = row.getValue("customer");
 
@@ -171,6 +182,7 @@ const Customers = () => {
         columns={columns}
         data={customerPage.customerData}
         className={"col-span-full"}
+        filterBy={"customer"}
       />
     </Section>
   );
