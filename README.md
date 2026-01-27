@@ -1,18 +1,37 @@
-# React + Vite
+# FlowMetrics Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A comprehensive business intelligence dashboard built to demonstrate advanced frontend implementation patterns using React 19, Tailwind CSS v4, and Shadcn UI.
 
-Currently, two official plugins are available:
+This project serves as a case study in building responsive, data-heavy interfaces with modern component composition techniques.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+# 🚀 Key Features
 
-## React Compiler
+- **Interactive Dashboard**: KPI visualization, revenue tracking, and recent activity feeds.
+- **Data Visualization**: Custom wrapper components for Recharts (Area, Bar, Pie, and Radar charts) that automatically adapt to theme colors.
+- **Advanced Data Tables**: A robust Customer Management table featuring filtering, sorting, and dropdown actions.
+- **Theming System**: Fully integrated Dark/Light mode toggling using a custom ThemeProvider.
+- **Responsive Layout**: Collapsible Sidebar navigation and mobile-responsive design using use-mobile hooks.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+# 🛠 Tech Stack
 
-Note: This will impact Vite dev & build performances.
+    Framework: React 19, Vite
 
-## Expanding the ESLint configuration
+    Styling: Tailwind CSS v4, CLSX, Tailwind Merge
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+    UI Library: Shadcn UI (Radix Primitives)
+
+    Charts: Recharts
+
+    Routing: React Router DOM v7
+
+    Icons: Lucide React
+
+**Case Study**: Component Architecture | Shadcn
+
+This codebase demonstrates specific architectural patterns:
+
+  **abstracted Chart Configuration:** Instead of repeating chart logic, the project uses utility functions (getChartConfigHoriz, getChartConfigVertic) to map data keys to theme CSS variables dynamically.
+
+  **Compound Components**: Heavy use of Shadcn's compound component pattern (e.g., Card, CardHeader, CardContent) to build consistent UI cards across Analytics and Dashboard pages.
+
+  **Separation of Concerns**: Data is strictly separated from presentation. All mock data resides in src/constants/, allowing the components to remain pure and reusable.
