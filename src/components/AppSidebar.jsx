@@ -45,7 +45,9 @@ const AppSidebar = () => {
         <Separator />
       </SidebarContent>
       <Separator />
-      <SidebarFooter>Hello3</SidebarFooter>
+      <SidebarFooter>
+        <p>&copy; 2025 copyright</p>
+      </SidebarFooter>
     </Sidebar>
   );
 };
